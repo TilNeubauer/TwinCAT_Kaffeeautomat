@@ -1,6 +1,8 @@
-<?xml version='1.0' encoding='utf-8'?>
-<TcPlcObject Version='1.1.0.1' ProductVersion='3.1.4026.28'>
-<POU Name='FB_MACHINE_PRO' Id='{84e81b6e-4dda-46e8-a327-cbb10b994b9f}' SpecialFunc="None"><Declaration><![CDATA[FUNCTION_BLOCK FB_MACHINE_PRO EXTENDS FB_COFFEE_MACHINE
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_MACHINE_PRO" Id="{84e81b6e-4dda-46e8-a327-cbb10b994b9f}" SpecialFunc="None">
+    <Declaration><![CDATA[{attribute 'call_after_init'}
+FUNCTION_BLOCK FB_MACHINE_PRO EXTENDS FB_COFFEE_MACHINE
 VAR CONSTANT
     MILK_CAPACITY_ML : UINT := 500;
     MILK_PER_CUP_ML  : UINT := 100;
@@ -9,24 +11,10 @@ VAR
     nMilkMl     : UINT := MILK_CAPACITY_ML;
     bMilkLow    : BOOL;
     bRefillMilk : BOOL;
-END_VAR]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation>
-    <Method Name="SupportsMilk" Id="{198d14bd-1343-469e-ad79-924a2ed08f43}">
-      <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[SupportsMilk := TRUE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Service" Id="{f2050c1b-7423-487d-8810-61d3bc0b4cb4}">
-      <Declaration><![CDATA[METHOD PROTECTED Service]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[SUPER^.Service();
-IF bRefillMilk THEN
-    nMilkMl := MILK_CAPACITY_ML;
-    bRefillMilk := FALSE;
-END_IF
-bMilkLow := nMilkMl < MILK_PER_CUP_ML;]]></ST>
-      </Implementation>
-    </Method>
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
     <Method Name="CheckSupplies" Id="{b9979cdd-969a-4eee-a930-c7ae854a869a}">
       <Declaration><![CDATA[METHOD PROTECTED CheckSupplies : UDINT]]></Declaration>
       <Implementation>
@@ -44,6 +32,23 @@ END_IF]]></ST>
     bMilkLow := nMilkMl < MILK_PER_CUP_ML;
 END_IF
 SUPER^.FinishDrink();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Service" Id="{f2050c1b-7423-487d-8810-61d3bc0b4cb4}">
+      <Declaration><![CDATA[METHOD PROTECTED Service]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.Service();
+IF bRefillMilk THEN
+    nMilkMl := MILK_CAPACITY_ML;
+    bRefillMilk := FALSE;
+END_IF
+bMilkLow := nMilkMl < MILK_PER_CUP_ML;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SupportsMilk" Id="{198d14bd-1343-469e-ad79-924a2ed08f43}">
+      <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SupportsMilk := TRUE;]]></ST>
       </Implementation>
     </Method>
   </POU>

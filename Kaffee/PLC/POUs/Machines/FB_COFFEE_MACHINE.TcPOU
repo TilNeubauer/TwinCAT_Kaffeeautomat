@@ -1,10 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="FB_COFFEE_MACHINE" Id="{aa2ac210-7add-4528-b945-3cb35f21d4c9}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK FB_COFFEE_MACHINE IMPLEMENTS ITF_COFFEE_MACHINE
+    <Declaration><![CDATA[{attribute 'call_after_init'}
+FUNCTION_BLOCK FB_COFFEE_MACHINE IMPLEMENTS ITF_COFFEE_MACHINE
 VAR CONSTANT
-    BEAN_CAPACITY_G  : UINT := 250;
-    WATER_CAPACITY_ML : UINT := 2000;
+    //BEAN_CAPACITY_G  : UINT := 250;
+    //WATER_CAPACITY_ML : UINT := 2000;
     BEANS_PER_CUP_G  : UINT := 8;
     SHORT_WATER_ML   : UINT := 40;
     COFFEE_WATER_ML  : UINT := 120;
@@ -22,8 +23,8 @@ VAR
     nErrorId       : UDINT;
     nRegisterPos   : INT;
 
-    nBeansG        : UINT := BEAN_CAPACITY_G;
-    nWaterMl       : UINT := WATER_CAPACITY_ML;
+    nBeansG        : UINT; //:= BEAN_CAPACITY_G;
+    nWaterMl       : UINT; //:= WATER_CAPACITY_ML;
     nDoseWaterMl   : UINT;
     bBeansLow      : BOOL;
     bWaterLow      : BOOL;
@@ -39,6 +40,20 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="CheckSupplies" Id="{7e4b5df4-7f23-4423-a2fa-da649427c080}">
+      <Declaration><![CDATA[METHOD PROTECTED CheckSupplies : UDINT]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF (eSelectedDrink = E_DRINK.Cappuccino) AND NOT SupportsMilk() THEN
+    CheckSupplies := 1; // Milchgetraenk nicht verfuegbar
+ELSIF nBeansG < BEANS_PER_CUP_G THEN
+    CheckSupplies := 2; // Bohnen fehlen
+ELSIF nWaterMl < nDoseWaterMl THEN
+    CheckSupplies := 3; // Wasser fehlt
+ELSE
+    CheckSupplies := 0;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="Error" Id="{07072903-b04f-434b-b7c0-ec51876837e8}">
       <Declaration><![CDATA[PROPERTY Error : UDINT]]></Declaration>
       <Get Name="Get" Id="{5646f20c-4f7f-467e-9ffa-917c87c3eccd}">
@@ -140,45 +155,6 @@ END_IF
 FB_init := TRUE;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="SupportsMilk" Id="{fb2dd725-5e06-40cc-9233-291e1b667d7c}">
-      <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[SupportsMilk := FALSE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Service" Id="{0597f61e-ac40-44ed-b41a-2ab6763659bf}">
-      <Declaration><![CDATA[METHOD PROTECTED Service]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF bRefillBeans THEN
-    nBeansG := BEAN_CAPACITY_G;
-    bRefillBeans := FALSE;
-END_IF
-
-IF bRefillWater THEN
-    nWaterMl := WATER_CAPACITY_ML;
-    bRefillWater := FALSE;
-END_IF
-
-IF bClean THEN
-    nSinceCleaning := 0;
-    bClean := FALSE;
-END_IF]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="CheckSupplies" Id="{7e4b5df4-7f23-4423-a2fa-da649427c080}">
-      <Declaration><![CDATA[METHOD PROTECTED CheckSupplies : UDINT]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF (eSelectedDrink = E_DRINK.Cappuccino) AND NOT SupportsMilk() THEN
-    CheckSupplies := 1; // Milchgetraenk nicht verfuegbar
-ELSIF nBeansG < BEANS_PER_CUP_G THEN
-    CheckSupplies := 2; // Bohnen fehlen
-ELSIF nWaterMl < nDoseWaterMl THEN
-    CheckSupplies := 3; // Wasser fehlt
-ELSE
-    CheckSupplies := 0;
-END_IF]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="FinishDrink" Id="{ffb401ed-4eac-42f9-a1bc-65931e73d29e}">
       <Declaration><![CDATA[METHOD PROTECTED FinishDrink]]></Declaration>
       <Implementation>
@@ -194,6 +170,53 @@ CASE eActiveDrink OF
 END_CASE
 
 eState := E_MACHINE_STATE.Ready;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetBeanCapacity" Id="{538f1832-ac86-49a0-8e89-64fd09f574f2}">
+      <Declaration><![CDATA[METHOD PROTECTED GetBeanCapacity : UINT
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetBeanCapacity := 250;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetWaterCapacity" Id="{3cc92c09-2d1e-48f7-801f-3a57d3616e0f}">
+      <Declaration><![CDATA[METHOD PROTECTED GetWaterCapacity : UINT]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetWaterCapacity := 2000;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="InitSupplies" Id="{6f5fe117-bb8a-4e9f-9348-8cbba2ba47d6}">
+      <Declaration><![CDATA[{attribute 'call_after_init'}
+METHOD InitSupplies
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[nBeansG := GetBeanCapacity();
+nWaterMl := GetWaterCapacity();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Service" Id="{0597f61e-ac40-44ed-b41a-2ab6763659bf}">
+      <Declaration><![CDATA[METHOD PROTECTED Service]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF bRefillBeans THEN
+    nBeansG := GetBeanCapacity();
+    bRefillBeans := FALSE;
+END_IF
+
+IF bRefillWater THEN
+    nWaterMl := GetWaterCapacity();
+    bRefillWater := FALSE;
+END_IF
+
+IF bClean THEN
+    nSinceCleaning := 0;
+    bClean := FALSE;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SupportsMilk" Id="{fb2dd725-5e06-40cc-9233-291e1b667d7c}">
+      <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SupportsMilk := FALSE;]]></ST>
       </Implementation>
     </Method>
   </POU>
