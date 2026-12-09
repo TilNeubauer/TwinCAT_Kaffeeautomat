@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TcPlcObject Version='1.1.0.1' ProductVersion='3.1.4026.28'>
+<POU Name='FB_MASTER' Id='{10605d21-8f02-49eb-b031-94423c19fa6b}' SpecialFunc="None"><Declaration><![CDATA[FUNCTION_BLOCK FB_MASTER
+VAR
+    arrMachines : ARRAY[1..10] OF ITF_COFFEE_MACHINE;
+END_VAR]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation><Method Name="Execute" Id="{34448853-b974-4923-ae10-c3a2c40f7d91}"><Declaration><![CDATA[METHOD Execute]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation></Method></POU></TcPlcObject>

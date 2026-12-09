@@ -1,0 +1,3 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TcPlcObject Version='1.1.0.1' ProductVersion='3.1.4026.28'>
+<Itf Name='ITF_COFFEE_MACHINE' Id='{018f1d10-a9d7-4c11-8491-42a9629395f2}'><Declaration><![CDATA[INTERFACE ITF_COFFEE_MACHINE]]></Declaration><Method Name="Execute" Id="{a96722ce-a625-4fff-b487-1e4e7a3c7659}"><Declaration><![CDATA[METHOD Execute]]></Declaration></Method><Property Name="Error" Id="{1c410401-2958-4f1c-b984-c17540dc0fe8}"><Declaration><![CDATA[PROPERTY Error : UDINT]]></Declaration><Get Name="Get" Id="{622f5523-9814-401c-ba68-a46496c011ae}"><Declaration><![CDATA[]]></Declaration></Get></Property></Itf></TcPlcObject>
