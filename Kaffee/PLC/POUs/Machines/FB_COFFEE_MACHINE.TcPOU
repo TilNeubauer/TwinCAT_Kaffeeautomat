@@ -3,6 +3,14 @@
   <POU Name="FB_COFFEE_MACHINE" Id="{aa2ac210-7add-4528-b945-3cb35f21d4c9}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK FB_COFFEE_MACHINE IMPLEMENTS ITF_COFFEE_MACHINE
 VAR
+    eSelectedDrink : E_DRINK := E_DRINK.Espresso;
+    bStart         : BOOL;
+    eState         : E_MACHINE_STATE := E_MACHINE_STATE.Ready;
+    eActiveDrink   : E_DRINK;
+    tBrewTime      : TIME;
+    fbGrinding     : TON;
+    fbBrewing      : TON;
+    fbMilk         : TON;
     nErrorId     : UDINT;
     nRegisterPos : INT;
 END_VAR]]></Declaration>
@@ -12,7 +20,56 @@ END_VAR]]></Declaration>
     <Method Name="Execute" Id="{5d260243-964a-4cc0-b35e-11b807b497dc}">
       <Declaration><![CDATA[METHOD Execute]]></Declaration>
       <Implementation>
-        <ST/>
+        <ST><![CDATA[// Simulierte Zeiten. Jeder Timer setzt sich ausserhalb seines Schritts zurueck.
+fbGrinding(IN := eState = E_MACHINE_STATE.Grinding, PT := T#2S);
+fbBrewing(IN := eState = E_MACHINE_STATE.Brewing, PT := tBrewTime);
+fbMilk(IN := eState = E_MACHINE_STATE.FrothingMilk, PT := T#2S);
+
+CASE eState OF
+    E_MACHINE_STATE.Ready:
+        IF bStart THEN
+            IF (eSelectedDrink = E_DRINK.Cappuccino) AND NOT SupportsMilk() THEN
+                nErrorId := 1; // Milchgetraenk nicht verfuegbar
+            ELSE
+                nErrorId := 0;
+                // Die Auswahl gilt fuer den gesamten Bezug.
+                eActiveDrink := eSelectedDrink;
+                tBrewTime := T#3S;
+                IF eActiveDrink = E_DRINK.Coffee THEN
+                    tBrewTime := T#5S;
+                END_IF
+                eState := E_MACHINE_STATE.Grinding;
+            END_IF
+        END_IF
+
+    E_MACHINE_STATE.Grinding:
+        IF fbGrinding.Q THEN
+            eState := E_MACHINE_STATE.Brewing;
+        END_IF
+
+    E_MACHINE_STATE.Brewing:
+        IF fbBrewing.Q THEN
+            IF eActiveDrink = E_DRINK.Cappuccino THEN
+                eState := E_MACHINE_STATE.FrothingMilk;
+            ELSE
+                eState := E_MACHINE_STATE.Ready;
+            END_IF
+        END_IF
+
+    E_MACHINE_STATE.FrothingMilk:
+        IF fbMilk.Q THEN
+            eState := E_MACHINE_STATE.Ready;
+        END_IF
+END_CASE
+
+// Startanforderungen waehrend eines Bezugs werden verworfen.
+bStart := FALSE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SupportsMilk" Id="{fb2dd725-5e06-40cc-9233-291e1b667d7c}">
+      <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SupportsMilk := FALSE;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{07072903-b04f-434b-b7c0-ec51876837e8}">

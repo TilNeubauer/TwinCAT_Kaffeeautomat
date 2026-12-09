@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.28">
+  <DUT Name="E_DRINK" Id="{2bd35817-e4d3-4680-966e-097c435548c9}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_DRINK :
+(
+    Espresso,
+    Coffee,
+    Cappuccino
+);
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,3 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <TcPlcObject Version='1.1.0.1' ProductVersion='3.1.4026.28'>
-<POU Name='FB_MACHINE_PRO' Id='{84e81b6e-4dda-46e8-a327-cbb10b994b9f}' SpecialFunc="None"><Declaration><![CDATA[FUNCTION_BLOCK FB_MACHINE_PRO EXTENDS FB_COFFEE_MACHINE]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation></POU></TcPlcObject>
+<POU Name='FB_MACHINE_PRO' Id='{84e81b6e-4dda-46e8-a327-cbb10b994b9f}' SpecialFunc="None"><Declaration><![CDATA[FUNCTION_BLOCK FB_MACHINE_PRO EXTENDS FB_COFFEE_MACHINE]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation>
+    <Method Name="SupportsMilk" Id="{198d14bd-1343-469e-ad79-924a2ed08f43}">
+      <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SupportsMilk := TRUE;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
