@@ -1,6 +1,54 @@
-<?xml version='1.0' encoding='utf-8'?>
-<TcPlcObject Version='1.1.0.1' ProductVersion='3.1.4026.28'>
-<POU Name='FB_COFFEE_MACHINE' Id='{aa2ac210-7add-4528-b945-3cb35f21d4c9}' SpecialFunc="None"><Declaration><![CDATA[FUNCTION_BLOCK FB_COFFEE_MACHINE IMPLEMENTS ITF_COFFEE_MACHINE
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.28">
+  <POU Name="FB_COFFEE_MACHINE" Id="{aa2ac210-7add-4528-b945-3cb35f21d4c9}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_COFFEE_MACHINE IMPLEMENTS ITF_COFFEE_MACHINE
 VAR
-    nErrorId : UDINT;
-END_VAR]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation><Method Name="Execute" Id="{5d260243-964a-4cc0-b35e-11b807b497dc}"><Declaration><![CDATA[METHOD Execute]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation></Method><Property Name="Error" Id="{07072903-b04f-434b-b7c0-ec51876837e8}"><Declaration><![CDATA[PROPERTY Error : UDINT]]></Declaration><Get Name="Get" Id="{5646f20c-4f7f-467e-9ffa-917c87c3eccd}"><Declaration><![CDATA[]]></Declaration><Implementation><ST><![CDATA[Error := nErrorId;]]></ST></Implementation></Get></Property></POU></TcPlcObject>
+    nErrorId     : UDINT;
+    nRegisterPos : INT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST/>
+    </Implementation>
+    <Method Name="Execute" Id="{5d260243-964a-4cc0-b35e-11b807b497dc}">
+      <Declaration><![CDATA[METHOD Execute]]></Declaration>
+      <Implementation>
+        <ST/>
+      </Implementation>
+    </Method>
+    <Property Name="Error" Id="{07072903-b04f-434b-b7c0-ec51876837e8}">
+      <Declaration><![CDATA[PROPERTY Error : UDINT]]></Declaration>
+      <Get Name="Get" Id="{5646f20c-4f7f-467e-9ffa-917c87c3eccd}">
+        <Declaration/>
+        <Implementation>
+          <ST><![CDATA[Error := nErrorId;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="FB_init" Id="{2be1e5cc-3cb2-43b3-918f-41e5d9c31ec7}">
+      <Declaration><![CDATA[METHOD FB_init : BOOL
+VAR_INPUT
+    bInitRetains : BOOL;
+    bInCopyCode  : BOOL;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Beim Verschieben durch Online Change bleibt die Registrierung bestehen.
+IF NOT bInCopyCode THEN
+    nRegisterPos := GVL.fbMaster.AddInterfacePointer(ipMachine := THIS^);
+END_IF
+FB_init := TRUE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="FB_exit" Id="{c714000f-a474-4f4c-8e12-5d3b39caa02a}">
+      <Declaration><![CDATA[METHOD FB_exit : BOOL
+VAR_INPUT
+    bInCopyCode : BOOL;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT bInCopyCode THEN
+    GVL.fbMaster.RemoveInterfacePointer(nRegisterPos := nRegisterPos);
+END_IF
+FB_exit := TRUE;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

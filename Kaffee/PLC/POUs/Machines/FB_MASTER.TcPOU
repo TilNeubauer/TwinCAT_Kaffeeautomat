@@ -1,6 +1,64 @@
-<?xml version='1.0' encoding='utf-8'?>
-<TcPlcObject Version='1.1.0.1' ProductVersion='3.1.4026.28'>
-<POU Name='FB_MASTER' Id='{10605d21-8f02-49eb-b031-94423c19fa6b}' SpecialFunc="None"><Declaration><![CDATA[FUNCTION_BLOCK FB_MASTER
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.28">
+  <POU Name="FB_MASTER" Id="{10605d21-8f02-49eb-b031-94423c19fa6b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_MASTER
 VAR
-    arrMachines : ARRAY[1..10] OF ITF_COFFEE_MACHINE;
-END_VAR]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation><Method Name="Execute" Id="{34448853-b974-4923-ae10-c3a2c40f7d91}"><Declaration><![CDATA[METHOD Execute]]></Declaration><Implementation><ST><![CDATA[]]></ST></Implementation></Method></POU></TcPlcObject>
+    arrMachines : ARRAY[1..GVL.MAX_MACHINES] OF ITF_COFFEE_MACHINE;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST/>
+    </Implementation>
+    <Method Name="Execute" Id="{34448853-b974-4923-ae10-c3a2c40f7d91}">
+      <Declaration><![CDATA[METHOD Execute
+VAR
+    n : INT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[FOR n := 1 TO GVL.MAX_MACHINES DO
+    IF arrMachines[n] <> 0 THEN
+        arrMachines[n].Execute();
+    END_IF
+END_FOR]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="AddInterfacePointer" Id="{12482ef8-42fb-44a3-9280-7343375a7879}">
+      <Declaration><![CDATA[METHOD AddInterfacePointer : INT
+VAR_INPUT
+    ipMachine : ITF_COFFEE_MACHINE;
+END_VAR
+VAR
+    n : INT;
+    nFree : INT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Position 0 bedeutet, dass kein Platz frei ist.
+FOR n := 1 TO GVL.MAX_MACHINES DO
+    IF arrMachines[n] = ipMachine THEN
+        AddInterfacePointer := n;
+        RETURN;
+    END_IF
+
+    IF (arrMachines[n] = 0) AND (nFree = 0) THEN
+        nFree := n;
+    END_IF
+END_FOR
+
+IF nFree <> 0 THEN
+    arrMachines[nFree] := ipMachine;
+END_IF
+AddInterfacePointer := nFree;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="RemoveInterfacePointer" Id="{e902c916-e364-436e-a9bc-1135d549e633}">
+      <Declaration><![CDATA[METHOD RemoveInterfacePointer
+VAR_INPUT
+    nRegisterPos : INT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF (nRegisterPos >= 1) AND (nRegisterPos <= GVL.MAX_MACHINES) THEN
+    arrMachines[nRegisterPos] := 0;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
