@@ -59,13 +59,13 @@
               <o n="ElementVisualisation" t="ClassElementVisualisation">
                 <v n="ShowAttributes">true</v>
                 <v n="ShowMethods">true</v>
-                <a n="DockingPopulation" cet="Int32">AQAAAAEAAAAAAAAAAAAAAA==</a>
+                <a n="DockingPopulation" cet="Int32">AAAAAAAAAAAAAAAAAAAAAA==</a>
                 <v n="ColumnIndex">0</v>
                 <v n="RowIndex">2</v>
                 <v n="RepresentedElement">6</v>
                 <v n="IsElementVisible">true</v>
-                <v n="TopPosition">424</v>
-                <v n="LeftPosition">10</v>
+                <v n="TopPosition">180</v>
+                <v n="LeftPosition">610</v>
                 <v n="WidthValue">176</v>
                 <v n="MinWidthValue">0</v>
                 <v n="Height">91</v>
@@ -94,12 +94,12 @@
               <v n="ContainerGuid">{00000000-0000-0000-0000-000000000000}</v>
               <v n="ShowedStereotype">{e39ddc44-33f7-4baf-b601-7487f40674ba}</v>
               <v n="ReplacewithImage">false</v>
-              <v n="AutomaticLayout">true</v>
+              <v n="AutomaticLayout">false</v>
               <v n="PositionCounter">1L</v>
               <v n="UMLPosition">-1L</v>
               <v n="IsModified">false</v>
               <v n="ARGBElementColor">0</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">8U</v>
             </o>
             <v>10605d21-8f02-49eb-b031-94423c19fa6b</v>
             <o>
@@ -118,15 +118,34 @@
                   <v n="bIsMethod">false</v>
                   <v n="AttribtueName">"arrMachines"</v>
                   <v n="AttributeConstraint">""</v>
-                  <v n="AttributeReturnType">"ARRAY [1..10] OF ITF_COFFEE_MACHINE"</v>
+                  <v n="AttributeReturnType">"ARRAY [1..GVL.MAX_MACHINES] OF ITF_COFFEE_MACHINE"</v>
                   <v n="AttributeParent">{10605d21-8f02-49eb-b031-94423c19fa6b}</v>
-                  <v n="AttributeObjectGuid">{c2f7bf8d-7922-4ae1-b537-5fb4230ebe80}</v>
+                  <v n="AttributeObjectGuid">{11eef250-7af1-4721-b27f-e4f164e8df11}</v>
                   <v n="AttributeStereotype">""</v>
                 </o>
               </l>
               <v n="PropertyID">-1</v>
               <v n="MethodsLoaded">false</v>
               <d n="MethodList" t="Hashtable" ckt="Guid" cvt="UMLElementMethod">
+                <v>12482ef8-42fb-44a3-9280-7343375a7879</v>
+                <o>
+                  <v n="MethodName">"AddInterfacePointer"</v>
+                  <v n="MethodBreakPointActive">false</v>
+                  <v n="MethodReturnType">"INT"</v>
+                  <l n="MethodParameter" t="ArrayList" cet="UMLMethodParameter">
+                    <o>
+                      <v n="ParameterName">"ipMachine"</v>
+                      <v n="ParameterType">"ITF_COFFEE_MACHINE"</v>
+                      <v n="ParameterParent">{12482ef8-42fb-44a3-9280-7343375a7879}</v>
+                      <v n="ParameterTransfer">"in"</v>
+                    </o>
+                  </l>
+                  <v n="MethodParent">{10605d21-8f02-49eb-b031-94423c19fa6b}</v>
+                  <v n="MethodObjectGuid">{12482ef8-42fb-44a3-9280-7343375a7879}</v>
+                  <v n="MethodStereotype">""</v>
+                  <v n="MethodParameterLength">20</v>
+                  <v n="MethodParameterTooLong">true</v>
+                </o>
                 <v>34448853-b974-4923-ae10-c3a2c40f7d91</v>
                 <o>
                   <v n="MethodName">"Execute"</v>
@@ -139,6 +158,25 @@
                   <v n="MethodParameterLength">20</v>
                   <v n="MethodParameterTooLong">false</v>
                 </o>
+                <v>e902c916-e364-436e-a9bc-1135d549e633</v>
+                <o>
+                  <v n="MethodName">"RemoveInterfacePointer"</v>
+                  <v n="MethodBreakPointActive">false</v>
+                  <v n="MethodReturnType">""</v>
+                  <l n="MethodParameter" t="ArrayList" cet="UMLMethodParameter">
+                    <o>
+                      <v n="ParameterName">"nRegisterPos"</v>
+                      <v n="ParameterType">"INT"</v>
+                      <v n="ParameterParent">{e902c916-e364-436e-a9bc-1135d549e633}</v>
+                      <v n="ParameterTransfer">"in"</v>
+                    </o>
+                  </l>
+                  <v n="MethodParent">{10605d21-8f02-49eb-b031-94423c19fa6b}</v>
+                  <v n="MethodObjectGuid">{e902c916-e364-436e-a9bc-1135d549e633}</v>
+                  <v n="MethodStereotype">""</v>
+                  <v n="MethodParameterLength">20</v>
+                  <v n="MethodParameterTooLong">false</v>
+                </o>
               </d>
               <v n="MethodID">-1</v>
               <v n="ActivityID">-1</v>
@@ -147,16 +185,16 @@
               <o n="ElementVisualisation" t="ClassElementVisualisation">
                 <v n="ShowAttributes">true</v>
                 <v n="ShowMethods">true</v>
-                <a n="DockingPopulation" cet="Int32">AAAAAAAAAAABAAAAAAAAAA==</a>
+                <a n="DockingPopulation" cet="Int32">AAAAAAAAAAAAAAAAAAAAAA==</a>
                 <v n="ColumnIndex">0</v>
                 <v n="RowIndex">1</v>
                 <v n="RepresentedElement">2</v>
                 <v n="IsElementVisible">true</v>
-                <v n="TopPosition">233</v>
-                <v n="LeftPosition">10</v>
-                <v n="WidthValue">334</v>
+                <v n="TopPosition">30</v>
+                <v n="LeftPosition">530</v>
+                <v n="WidthValue">434</v>
                 <v n="MinWidthValue">0</v>
-                <v n="Height">71</v>
+                <v n="Height">105</v>
                 <v n="MinHeight">0</v>
                 <v n="AutomaticLayout">true</v>
                 <d n="DockingPoints" t="Hashtable" />
@@ -182,12 +220,12 @@
               <v n="ContainerGuid">{00000000-0000-0000-0000-000000000000}</v>
               <v n="ShowedStereotype">{7dc497ab-bae5-4ba4-a703-946812219f51}</v>
               <v n="ReplacewithImage">false</v>
-              <v n="AutomaticLayout">true</v>
+              <v n="AutomaticLayout">false</v>
               <v n="PositionCounter">1L</v>
               <v n="UMLPosition">-1L</v>
               <v n="IsModified">false</v>
               <v n="ARGBElementColor">0</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">18U</v>
             </o>
             <v>7b65935b-e054-4e3a-99f2-577e41bfb8d4</v>
             <o>
@@ -207,13 +245,13 @@
               <o n="ElementVisualisation" t="ClassElementVisualisation">
                 <v n="ShowAttributes">true</v>
                 <v n="ShowMethods">true</v>
-                <a n="DockingPopulation" cet="Int32">AAAAAAEAAAAAAAAAAAAAAA==</a>
+                <a n="DockingPopulation" cet="Int32">AAAAAAAAAAAAAAAAAAAAAA==</a>
                 <v n="ColumnIndex">2</v>
                 <v n="RowIndex">1</v>
                 <v n="RepresentedElement">4</v>
                 <v n="IsElementVisible">true</v>
-                <v n="TopPosition">233</v>
-                <v n="LeftPosition">978</v>
+                <v n="TopPosition">700</v>
+                <v n="LeftPosition">950</v>
                 <v n="WidthValue">153</v>
                 <v n="MinWidthValue">0</v>
                 <v n="Height">48</v>
@@ -242,12 +280,12 @@
               <v n="ContainerGuid">{00000000-0000-0000-0000-000000000000}</v>
               <v n="ShowedStereotype">{3ad9b3aa-2b40-447e-9426-b24ddb682f81}</v>
               <v n="ReplacewithImage">false</v>
-              <v n="AutomaticLayout">true</v>
+              <v n="AutomaticLayout">false</v>
               <v n="PositionCounter">1L</v>
               <v n="UMLPosition">-1L</v>
               <v n="IsModified">false</v>
               <v n="ARGBElementColor">0</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">24U</v>
             </o>
             <v>84e81b6e-4dda-46e8-a327-cbb10b994b9f</v>
             <o>
@@ -259,7 +297,20 @@
               <l n="AttributesArray" t="ArrayList" />
               <v n="PropertyID">-1</v>
               <v n="MethodsLoaded">false</v>
-              <d n="MethodList" t="Hashtable" />
+              <d n="MethodList" t="Hashtable" ckt="Guid" cvt="UMLElementMethod">
+                <v>198d14bd-1343-469e-ad79-924a2ed08f43</v>
+                <o>
+                  <v n="MethodName">"SupportsMilk"</v>
+                  <v n="MethodBreakPointActive">false</v>
+                  <v n="MethodReturnType">"BOOL"</v>
+                  <l n="MethodParameter" t="ArrayList" />
+                  <v n="MethodParent">{84e81b6e-4dda-46e8-a327-cbb10b994b9f}</v>
+                  <v n="MethodObjectGuid">{198d14bd-1343-469e-ad79-924a2ed08f43}</v>
+                  <v n="MethodStereotype">""</v>
+                  <v n="MethodParameterLength">20</v>
+                  <v n="MethodParameterTooLong">false</v>
+                </o>
+              </d>
               <v n="MethodID">-1</v>
               <v n="ActivityID">-1</v>
               <v n="IecObjectSemantic">2</v>
@@ -267,16 +318,16 @@
               <o n="ElementVisualisation" t="ClassElementVisualisation">
                 <v n="ShowAttributes">true</v>
                 <v n="ShowMethods">true</v>
-                <a n="DockingPopulation" cet="Int32">AQAAAAAAAAAAAAAAAAAAAA==</a>
+                <a n="DockingPopulation" cet="Int32">AAAAAAAAAAAAAAAAAAAAAA==</a>
                 <v n="ColumnIndex">1</v>
                 <v n="RowIndex">1</v>
                 <v n="RepresentedElement">3</v>
                 <v n="IsElementVisible">true</v>
-                <v n="TopPosition">233</v>
-                <v n="LeftPosition">494</v>
-                <v n="WidthValue">153</v>
+                <v n="TopPosition">680</v>
+                <v n="LeftPosition">410</v>
+                <v n="WidthValue">160</v>
                 <v n="MinWidthValue">0</v>
-                <v n="Height">48</v>
+                <v n="Height">61</v>
                 <v n="MinHeight">0</v>
                 <v n="AutomaticLayout">true</v>
                 <d n="DockingPoints" t="Hashtable" />
@@ -302,12 +353,12 @@
               <v n="ContainerGuid">{00000000-0000-0000-0000-000000000000}</v>
               <v n="ShowedStereotype">{2781bd94-82dd-468e-aeff-91f93b1ead33}</v>
               <v n="ReplacewithImage">false</v>
-              <v n="AutomaticLayout">true</v>
+              <v n="AutomaticLayout">false</v>
               <v n="PositionCounter">1L</v>
               <v n="UMLPosition">-1L</v>
               <v n="IsModified">false</v>
               <v n="ARGBElementColor">0</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">23U</v>
             </o>
             <v>aa2ac210-7add-4528-b945-3cb35f21d4c9</v>
             <o>
@@ -340,17 +391,168 @@
                   <v n="isInoutVar">false</v>
                   <v n="isLocalVar">true</v>
                   <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"eSelectedDrink"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"E_DRINK"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{1ce01e2a-4d5e-49cd-9d33-6dd04810e2b6}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"bStart"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"BOOL"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{10d066d1-bedf-4893-ad6b-0651d2d39237}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"eState"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"E_MACHINE_STATE"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{45a1dfac-3aa9-4c3b-9a81-bd036335103f}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"eActiveDrink"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"E_DRINK"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{25f07f33-6ed6-47e8-b503-19cbf53c1ed0}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"tBrewTime"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"TIME"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{5047f5fb-4c7c-4852-8272-06d0f926c283}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"fbGrinding"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"TON"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{b0e2174f-cca0-4432-b140-bacceb5649e6}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"fbBrewing"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"TON"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{986fe389-631d-42c9-a6bd-fe36b6d1decb}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"fbMilk"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"TON"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{9d717fad-132a-4bca-86b8-be991593c498}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
                   <v n="AttribtueName">"nErrorId"</v>
                   <v n="AttributeConstraint">""</v>
                   <v n="AttributeReturnType">"UDINT"</v>
                   <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
-                  <v n="AttributeObjectGuid">{c7c4100c-a93b-4999-a74c-64016cc6d5ab}</v>
+                  <v n="AttributeObjectGuid">{a16c2112-2817-44b3-806d-3c2dfd42b5ed}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"nRegisterPos"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"INT"</v>
+                  <v n="AttributeParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="AttributeObjectGuid">{f45dbb27-25e6-45da-b6d8-6cc61b72838b}</v>
                   <v n="AttributeStereotype">""</v>
                 </o>
               </l>
               <v n="PropertyID">-1</v>
               <v n="MethodsLoaded">false</v>
               <d n="MethodList" t="Hashtable" ckt="Guid" cvt="UMLElementMethod">
+                <v>2be1e5cc-3cb2-43b3-918f-41e5d9c31ec7</v>
+                <o>
+                  <v n="MethodName">"FB_init"</v>
+                  <v n="MethodBreakPointActive">false</v>
+                  <v n="MethodReturnType">"BOOL"</v>
+                  <l n="MethodParameter" t="ArrayList" cet="UMLMethodParameter">
+                    <o>
+                      <v n="ParameterName">"bInitRetains"</v>
+                      <v n="ParameterType">"BOOL"</v>
+                      <v n="ParameterParent">{2be1e5cc-3cb2-43b3-918f-41e5d9c31ec7}</v>
+                      <v n="ParameterTransfer">"in"</v>
+                    </o>
+                    <o>
+                      <v n="ParameterName">"bInCopyCode"</v>
+                      <v n="ParameterType">"BOOL"</v>
+                      <v n="ParameterParent">{2be1e5cc-3cb2-43b3-918f-41e5d9c31ec7}</v>
+                      <v n="ParameterTransfer">"in"</v>
+                    </o>
+                  </l>
+                  <v n="MethodParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="MethodObjectGuid">{2be1e5cc-3cb2-43b3-918f-41e5d9c31ec7}</v>
+                  <v n="MethodStereotype">""</v>
+                  <v n="MethodParameterLength">20</v>
+                  <v n="MethodParameterTooLong">true</v>
+                </o>
                 <v>5d260243-964a-4cc0-b35e-11b807b497dc</v>
                 <o>
                   <v n="MethodName">"Execute"</v>
@@ -363,6 +565,37 @@
                   <v n="MethodParameterLength">20</v>
                   <v n="MethodParameterTooLong">false</v>
                 </o>
+                <v>c714000f-a474-4f4c-8e12-5d3b39caa02a</v>
+                <o>
+                  <v n="MethodName">"FB_exit"</v>
+                  <v n="MethodBreakPointActive">false</v>
+                  <v n="MethodReturnType">"BOOL"</v>
+                  <l n="MethodParameter" t="ArrayList" cet="UMLMethodParameter">
+                    <o>
+                      <v n="ParameterName">"bInCopyCode"</v>
+                      <v n="ParameterType">"BOOL"</v>
+                      <v n="ParameterParent">{c714000f-a474-4f4c-8e12-5d3b39caa02a}</v>
+                      <v n="ParameterTransfer">"in"</v>
+                    </o>
+                  </l>
+                  <v n="MethodParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="MethodObjectGuid">{c714000f-a474-4f4c-8e12-5d3b39caa02a}</v>
+                  <v n="MethodStereotype">""</v>
+                  <v n="MethodParameterLength">20</v>
+                  <v n="MethodParameterTooLong">false</v>
+                </o>
+                <v>fb2dd725-5e06-40cc-9233-291e1b667d7c</v>
+                <o>
+                  <v n="MethodName">"SupportsMilk"</v>
+                  <v n="MethodBreakPointActive">false</v>
+                  <v n="MethodReturnType">"BOOL"</v>
+                  <l n="MethodParameter" t="ArrayList" />
+                  <v n="MethodParent">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
+                  <v n="MethodObjectGuid">{fb2dd725-5e06-40cc-9233-291e1b667d7c}</v>
+                  <v n="MethodStereotype">""</v>
+                  <v n="MethodParameterLength">20</v>
+                  <v n="MethodParameterTooLong">false</v>
+                </o>
               </d>
               <v n="MethodID">-1</v>
               <v n="ActivityID">-1</v>
@@ -371,16 +604,16 @@
               <o n="ElementVisualisation" t="ClassElementVisualisation">
                 <v n="ShowAttributes">true</v>
                 <v n="ShowMethods">true</v>
-                <a n="DockingPopulation" cet="Int32">AAAAAAAAAAABAAAAAgAAAA==</a>
+                <a n="DockingPopulation" cet="Int32">AAAAAAAAAAAAAAAAAAAAAA==</a>
                 <v n="ColumnIndex">3</v>
                 <v n="RowIndex">1</v>
                 <v n="RepresentedElement">5</v>
                 <v n="IsElementVisible">true</v>
-                <v n="TopPosition">233</v>
-                <v n="LeftPosition">1462</v>
-                <v n="WidthValue">174</v>
+                <v n="TopPosition">340</v>
+                <v n="LeftPosition">620</v>
+                <v n="WidthValue">240</v>
                 <v n="MinWidthValue">0</v>
-                <v n="Height">84</v>
+                <v n="Height">288</v>
                 <v n="MinHeight">0</v>
                 <v n="AutomaticLayout">true</v>
                 <d n="DockingPoints" t="Hashtable" />
@@ -406,12 +639,12 @@
               <v n="ContainerGuid">{00000000-0000-0000-0000-000000000000}</v>
               <v n="ShowedStereotype">{ae9ab9e4-c80a-41d1-9d36-997ea0916048}</v>
               <v n="ReplacewithImage">false</v>
-              <v n="AutomaticLayout">true</v>
+              <v n="AutomaticLayout">false</v>
               <v n="PositionCounter">1L</v>
               <v n="UMLPosition">-1L</v>
               <v n="IsModified">false</v>
               <v n="ARGBElementColor">0</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">9U</v>
             </o>
             <v>ed9b410d-0f47-4e5c-a50b-cccca30e9f09</v>
             <o>
@@ -420,7 +653,36 @@
               <v n="ExcludedFromBuild">false</v>
               <v n="PropertiesLoaded">false</v>
               <d n="Properties" t="Hashtable" />
-              <l n="AttributesArray" t="ArrayList" />
+              <l n="AttributesArray" t="ArrayList" cet="UMLElementAttribute">
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"arrLite"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"ARRAY [1..5] OF FB_MACHINE_LITE"</v>
+                  <v n="AttributeParent">{ed9b410d-0f47-4e5c-a50b-cccca30e9f09}</v>
+                  <v n="AttributeObjectGuid">{8acd910a-93e3-4453-8732-d4fb2d5fefb0}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+                <o>
+                  <v n="bIsAttribute">true</v>
+                  <v n="isInputVar">false</v>
+                  <v n="isOutputVar">false</v>
+                  <v n="isInoutVar">false</v>
+                  <v n="isLocalVar">true</v>
+                  <v n="bIsMethod">false</v>
+                  <v n="AttribtueName">"arrPro"</v>
+                  <v n="AttributeConstraint">""</v>
+                  <v n="AttributeReturnType">"ARRAY [1..5] OF FB_MACHINE_PRO"</v>
+                  <v n="AttributeParent">{ed9b410d-0f47-4e5c-a50b-cccca30e9f09}</v>
+                  <v n="AttributeObjectGuid">{a1e036c4-a459-4c2c-9b58-0a6cdf8215ba}</v>
+                  <v n="AttributeStereotype">""</v>
+                </o>
+              </l>
               <v n="PropertyID">-1</v>
               <v n="MethodsLoaded">false</v>
               <d n="MethodList" t="Hashtable" />
@@ -436,11 +698,11 @@
                 <v n="RowIndex">0</v>
                 <v n="RepresentedElement">1</v>
                 <v n="IsElementVisible">true</v>
-                <v n="TopPosition">42</v>
-                <v n="LeftPosition">10</v>
-                <v n="WidthValue">102</v>
+                <v n="TopPosition">20</v>
+                <v n="LeftPosition">20</v>
+                <v n="WidthValue">275</v>
                 <v n="MinWidthValue">0</v>
-                <v n="Height">65</v>
+                <v n="Height">92</v>
                 <v n="MinHeight">0</v>
                 <v n="AutomaticLayout">true</v>
                 <d n="DockingPoints" t="Hashtable" />
@@ -466,12 +728,12 @@
               <v n="ContainerGuid">{00000000-0000-0000-0000-000000000000}</v>
               <v n="ShowedStereotype">{e9d0f3f1-87fa-4dbe-b3d6-2f6cadcf7c24}</v>
               <v n="ReplacewithImage">false</v>
-              <v n="AutomaticLayout">true</v>
+              <v n="AutomaticLayout">false</v>
               <v n="PositionCounter">1L</v>
               <v n="UMLPosition">-1L</v>
               <v n="IsModified">false</v>
               <v n="ARGBElementColor">0</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">17U</v>
             </o>
           </d>
           <v n="FirstPaint">true</v>
@@ -482,7 +744,7 @@
               <v n="HasGraphicalRepresentation">true</v>
               <v n="StartUMLElement">{10605d21-8f02-49eb-b031-94423c19fa6b}</v>
               <v n="HighlightedLine">false</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">18U</v>
               <v n="SpecialHandling">false</v>
               <v n="ActionLocalVariableName">""</v>
               <v n="ActionParametersString">""</v>
@@ -499,25 +761,31 @@
               <o n="UMLRelationVisualisation" t="UMLRelationVisualisation">
                 <v n="RelationID">{1116bdbc-e7b9-4dd5-a89f-d4b988b6f857}</v>
                 <v n="FlagPosition" t="Double">0.5</v>
-                <d n="flagsX" t="Hashtable" />
-                <d n="flagsY" t="Hashtable" />
+                <d n="flagsX" t="Hashtable" ckt="String" cvt="Int32">
+                  <v>EndElement</v>
+                  <v>0</v>
+                </d>
+                <d n="flagsY" t="Hashtable" ckt="String" cvt="Int32">
+                  <v>EndElement</v>
+                  <v>0</v>
+                </d>
                 <o n="StartAnchor" t="UMLAnchorPoint">
                   <v n="AnchorID">0</v>
-                  <v n="AnchorLeftPosition">15</v>
-                  <v n="AnchorTopPosition">299</v>
+                  <v n="AnchorLeftPosition">685</v>
+                  <v n="AnchorTopPosition">130</v>
                   <v n="AnchorRelationID">{1116bdbc-e7b9-4dd5-a89f-d4b988b6f857}</v>
                   <v n="StartAnchor">true</v>
                   <v n="EndAnchor">false</v>
-                  <v n="AnchorDockedState" t="Docked">Bottom</v>
+                  <v n="AnchorDockedState" t="Docked">NotDocked</v>
                 </o>
                 <o n="EndAnchor" t="UMLAnchorPoint">
-                  <v n="AnchorID">0</v>
-                  <v n="AnchorLeftPosition">15</v>
-                  <v n="AnchorTopPosition">419</v>
+                  <v n="AnchorID">1</v>
+                  <v n="AnchorLeftPosition">685</v>
+                  <v n="AnchorTopPosition">175</v>
                   <v n="AnchorRelationID">{1116bdbc-e7b9-4dd5-a89f-d4b988b6f857}</v>
                   <v n="StartAnchor">false</v>
                   <v n="EndAnchor">true</v>
-                  <v n="AnchorDockedState" t="Docked">Top</v>
+                  <v n="AnchorDockedState" t="Docked">NotDocked</v>
                 </o>
                 <v n="NextAnchorID">1</v>
                 <d n="AnchorPoints" t="Hashtable" />
@@ -554,7 +822,7 @@
               <v n="HasGraphicalRepresentation">true</v>
               <v n="StartUMLElement">{aa2ac210-7add-4528-b945-3cb35f21d4c9}</v>
               <v n="HighlightedLine">false</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">9U</v>
               <v n="SpecialHandling">false</v>
               <v n="ActionLocalVariableName">""</v>
               <v n="ActionParametersString">""</v>
@@ -571,59 +839,34 @@
               <o n="UMLRelationVisualisation" t="UMLRelationVisualisation">
                 <v n="RelationID">{855f0371-cd8e-44fb-b73d-46112ce52dfc}</v>
                 <v n="FlagPosition" t="Double">0.5</v>
-                <d n="flagsX" t="Hashtable" />
-                <d n="flagsY" t="Hashtable" />
+                <d n="flagsX" t="Hashtable" ckt="String" cvt="Int32">
+                  <v>EndElement</v>
+                  <v>0</v>
+                </d>
+                <d n="flagsY" t="Hashtable" ckt="String" cvt="Int32">
+                  <v>EndElement</v>
+                  <v>0</v>
+                </d>
                 <o n="StartAnchor" t="UMLAnchorPoint">
                   <v n="AnchorID">0</v>
-                  <v n="AnchorLeftPosition">1467</v>
-                  <v n="AnchorTopPosition">312</v>
+                  <v n="AnchorLeftPosition">685</v>
+                  <v n="AnchorTopPosition">335</v>
                   <v n="AnchorRelationID">{855f0371-cd8e-44fb-b73d-46112ce52dfc}</v>
                   <v n="StartAnchor">true</v>
                   <v n="EndAnchor">false</v>
-                  <v n="AnchorDockedState" t="Docked">Bottom</v>
+                  <v n="AnchorDockedState" t="Docked">NotDocked</v>
                 </o>
                 <o n="EndAnchor" t="UMLAnchorPoint">
-                  <v n="AnchorID">0</v>
-                  <v n="AnchorLeftPosition">181</v>
-                  <v n="AnchorTopPosition">439</v>
+                  <v n="AnchorID">1</v>
+                  <v n="AnchorLeftPosition">685</v>
+                  <v n="AnchorTopPosition">266</v>
                   <v n="AnchorRelationID">{855f0371-cd8e-44fb-b73d-46112ce52dfc}</v>
                   <v n="StartAnchor">false</v>
                   <v n="EndAnchor">true</v>
-                  <v n="AnchorDockedState" t="Docked">Right</v>
+                  <v n="AnchorDockedState" t="Docked">NotDocked</v>
                 </o>
-                <v n="NextAnchorID">4</v>
-                <d n="AnchorPoints" t="Hashtable" ckt="Int32" cvt="UMLAnchorPoint">
-                  <v>1</v>
-                  <o>
-                    <v n="AnchorID">1</v>
-                    <v n="AnchorLeftPosition">1467</v>
-                    <v n="AnchorTopPosition">350</v>
-                    <v n="AnchorRelationID">{855f0371-cd8e-44fb-b73d-46112ce52dfc}</v>
-                    <v n="StartAnchor">false</v>
-                    <v n="EndAnchor">false</v>
-                    <v n="AnchorDockedState" t="Docked">NotDocked</v>
-                  </o>
-                  <v>2</v>
-                  <o>
-                    <v n="AnchorID">2</v>
-                    <v n="AnchorLeftPosition">354</v>
-                    <v n="AnchorTopPosition">350</v>
-                    <v n="AnchorRelationID">{855f0371-cd8e-44fb-b73d-46112ce52dfc}</v>
-                    <v n="StartAnchor">false</v>
-                    <v n="EndAnchor">false</v>
-                    <v n="AnchorDockedState" t="Docked">NotDocked</v>
-                  </o>
-                  <v>3</v>
-                  <o>
-                    <v n="AnchorID">3</v>
-                    <v n="AnchorLeftPosition">354</v>
-                    <v n="AnchorTopPosition">439</v>
-                    <v n="AnchorRelationID">{855f0371-cd8e-44fb-b73d-46112ce52dfc}</v>
-                    <v n="StartAnchor">false</v>
-                    <v n="EndAnchor">false</v>
-                    <v n="AnchorDockedState" t="Docked">NotDocked</v>
-                  </o>
-                </d>
+                <v n="NextAnchorID">1</v>
+                <d n="AnchorPoints" t="Hashtable" />
                 <v n="RelationIsLinear">true</v>
                 <v n="RelationIsFreeHand">false</v>
               </o>
@@ -657,7 +900,7 @@
               <v n="HasGraphicalRepresentation">true</v>
               <v n="StartUMLElement">{7b65935b-e054-4e3a-99f2-577e41bfb8d4}</v>
               <v n="HighlightedLine">false</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">24U</v>
               <v n="SpecialHandling">false</v>
               <v n="ActionLocalVariableName">""</v>
               <v n="ActionParametersString">""</v>
@@ -674,28 +917,45 @@
               <o n="UMLRelationVisualisation" t="UMLRelationVisualisation">
                 <v n="RelationID">{9fa98732-26e3-402a-8a03-67ebcdef6a65}</v>
                 <v n="FlagPosition" t="Double">0.5</v>
-                <d n="flagsX" t="Hashtable" />
-                <d n="flagsY" t="Hashtable" />
+                <d n="flagsX" t="Hashtable" ckt="String" cvt="Int32">
+                  <v>EndElement</v>
+                  <v>0</v>
+                </d>
+                <d n="flagsY" t="Hashtable" ckt="String" cvt="Int32">
+                  <v>EndElement</v>
+                  <v>0</v>
+                </d>
                 <o n="StartAnchor" t="UMLAnchorPoint">
                   <v n="AnchorID">0</v>
-                  <v n="AnchorLeftPosition">1126</v>
-                  <v n="AnchorTopPosition">238</v>
+                  <v n="AnchorLeftPosition">945</v>
+                  <v n="AnchorTopPosition">725</v>
                   <v n="AnchorRelationID">{9fa98732-26e3-402a-8a03-67ebcdef6a65}</v>
                   <v n="StartAnchor">true</v>
                   <v n="EndAnchor">false</v>
-                  <v n="AnchorDockedState" t="Docked">Right</v>
+                  <v n="AnchorDockedState" t="Docked">NotDocked</v>
                 </o>
                 <o n="EndAnchor" t="UMLAnchorPoint">
-                  <v n="AnchorID">0</v>
-                  <v n="AnchorLeftPosition">1457</v>
-                  <v n="AnchorTopPosition">248</v>
+                  <v n="AnchorID">2</v>
+                  <v n="AnchorLeftPosition">815</v>
+                  <v n="AnchorTopPosition">623</v>
                   <v n="AnchorRelationID">{9fa98732-26e3-402a-8a03-67ebcdef6a65}</v>
                   <v n="StartAnchor">false</v>
                   <v n="EndAnchor">true</v>
-                  <v n="AnchorDockedState" t="Docked">Left</v>
+                  <v n="AnchorDockedState" t="Docked">NotDocked</v>
                 </o>
                 <v n="NextAnchorID">1</v>
-                <d n="AnchorPoints" t="Hashtable" />
+                <d n="AnchorPoints" t="Hashtable" ckt="Int32" cvt="UMLAnchorPoint">
+                  <v>1</v>
+                  <o>
+                    <v n="AnchorID">1</v>
+                    <v n="AnchorLeftPosition">815</v>
+                    <v n="AnchorTopPosition">725</v>
+                    <v n="AnchorRelationID">{9fa98732-26e3-402a-8a03-67ebcdef6a65}</v>
+                    <v n="StartAnchor">false</v>
+                    <v n="EndAnchor">false</v>
+                    <v n="AnchorDockedState" t="Docked">NotDocked</v>
+                  </o>
+                </d>
                 <v n="RelationIsLinear">true</v>
                 <v n="RelationIsFreeHand">false</v>
               </o>
@@ -729,7 +989,7 @@
               <v n="HasGraphicalRepresentation">true</v>
               <v n="StartUMLElement">{84e81b6e-4dda-46e8-a327-cbb10b994b9f}</v>
               <v n="HighlightedLine">false</v>
-              <v n="ZOrder">0U</v>
+              <v n="ZOrder">23U</v>
               <v n="SpecialHandling">false</v>
               <v n="ActionLocalVariableName">""</v>
               <v n="ActionParametersString">""</v>
@@ -746,53 +1006,39 @@
               <o n="UMLRelationVisualisation" t="UMLRelationVisualisation">
                 <v n="RelationID">{d22b9171-30ca-4e34-bf0d-cfaa5f719630}</v>
                 <v n="FlagPosition" t="Double">0.5</v>
-                <d n="flagsX" t="Hashtable" />
-                <d n="flagsY" t="Hashtable" />
+                <d n="flagsX" t="Hashtable" ckt="String" cvt="Int32">
+                  <v>EndElement</v>
+                  <v>0</v>
+                </d>
+                <d n="flagsY" t="Hashtable" ckt="String" cvt="Int32">
+                  <v>EndElement</v>
+                  <v>0</v>
+                </d>
                 <o n="StartAnchor" t="UMLAnchorPoint">
                   <v n="AnchorID">0</v>
-                  <v n="AnchorLeftPosition">499</v>
-                  <v n="AnchorTopPosition">228</v>
+                  <v n="AnchorLeftPosition">565</v>
+                  <v n="AnchorTopPosition">715</v>
                   <v n="AnchorRelationID">{d22b9171-30ca-4e34-bf0d-cfaa5f719630}</v>
                   <v n="StartAnchor">true</v>
                   <v n="EndAnchor">false</v>
-                  <v n="AnchorDockedState" t="Docked">Top</v>
+                  <v n="AnchorDockedState" t="Docked">NotDocked</v>
                 </o>
                 <o n="EndAnchor" t="UMLAnchorPoint">
-                  <v n="AnchorID">0</v>
-                  <v n="AnchorLeftPosition">1457</v>
-                  <v n="AnchorTopPosition">238</v>
+                  <v n="AnchorID">2</v>
+                  <v n="AnchorLeftPosition">705</v>
+                  <v n="AnchorTopPosition">623</v>
                   <v n="AnchorRelationID">{d22b9171-30ca-4e34-bf0d-cfaa5f719630}</v>
                   <v n="StartAnchor">false</v>
                   <v n="EndAnchor">true</v>
-                  <v n="AnchorDockedState" t="Docked">Left</v>
+                  <v n="AnchorDockedState" t="Docked">NotDocked</v>
                 </o>
-                <v n="NextAnchorID">4</v>
+                <v n="NextAnchorID">2</v>
                 <d n="AnchorPoints" t="Hashtable" ckt="Int32" cvt="UMLAnchorPoint">
                   <v>1</v>
                   <o>
                     <v n="AnchorID">1</v>
-                    <v n="AnchorLeftPosition">499</v>
-                    <v n="AnchorTopPosition">197</v>
-                    <v n="AnchorRelationID">{d22b9171-30ca-4e34-bf0d-cfaa5f719630}</v>
-                    <v n="StartAnchor">false</v>
-                    <v n="EndAnchor">false</v>
-                    <v n="AnchorDockedState" t="Docked">NotDocked</v>
-                  </o>
-                  <v>2</v>
-                  <o>
-                    <v n="AnchorID">2</v>
-                    <v n="AnchorLeftPosition">1442</v>
-                    <v n="AnchorTopPosition">197</v>
-                    <v n="AnchorRelationID">{d22b9171-30ca-4e34-bf0d-cfaa5f719630}</v>
-                    <v n="StartAnchor">false</v>
-                    <v n="EndAnchor">false</v>
-                    <v n="AnchorDockedState" t="Docked">NotDocked</v>
-                  </o>
-                  <v>3</v>
-                  <o>
-                    <v n="AnchorID">3</v>
-                    <v n="AnchorLeftPosition">1442</v>
-                    <v n="AnchorTopPosition">238</v>
+                    <v n="AnchorLeftPosition">705</v>
+                    <v n="AnchorTopPosition">715</v>
                     <v n="AnchorRelationID">{d22b9171-30ca-4e34-bf0d-cfaa5f719630}</v>
                     <v n="StartAnchor">false</v>
                     <v n="EndAnchor">false</v>
@@ -873,6 +1119,7 @@
         <Type n="UMLDiagramProperties">{71bc64fb-98e8-4f9a-b2ec-0da66cfaa0a0}</Type>
         <Type n="UMLElementAttribute">{c3a7e8fe-23f0-4537-9727-98242d9e6a53}</Type>
         <Type n="UMLElementMethod">{75919824-d3c5-4f27-b307-1f6e74481699}</Type>
+        <Type n="UMLMethodParameter">{63b3a515-b008-4c28-9006-0c43e3460883}</Type>
         <Type n="UMLRelation">{66eb2f12-934d-4c0a-8710-d6fec8d1ff48}</Type>
         <Type n="UMLRelationVisualisation">{79af0d10-00d2-4abe-9c91-6b4e07d4aa1d}</Type>
         <Type n="UMLType">{0197b136-405a-42ee-bb27-fd08b621d0cf}</Type>

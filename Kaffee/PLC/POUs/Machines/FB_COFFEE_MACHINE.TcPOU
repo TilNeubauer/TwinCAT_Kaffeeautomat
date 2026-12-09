@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.28">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
   <POU Name="FB_COFFEE_MACHINE" Id="{aa2ac210-7add-4528-b945-3cb35f21d4c9}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK FB_COFFEE_MACHINE IMPLEMENTS ITF_COFFEE_MACHINE
 VAR
@@ -15,8 +15,17 @@ VAR
     nRegisterPos : INT;
 END_VAR]]></Declaration>
     <Implementation>
-      <ST/>
+      <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="Error" Id="{07072903-b04f-434b-b7c0-ec51876837e8}">
+      <Declaration><![CDATA[PROPERTY Error : UDINT]]></Declaration>
+      <Get Name="Get" Id="{5646f20c-4f7f-467e-9ffa-917c87c3eccd}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error := nErrorId;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Execute" Id="{5d260243-964a-4cc0-b35e-11b807b497dc}">
       <Declaration><![CDATA[METHOD Execute]]></Declaration>
       <Implementation>
@@ -26,15 +35,20 @@ fbBrewing(IN := eState = E_MACHINE_STATE.Brewing, PT := tBrewTime);
 fbMilk(IN := eState = E_MACHINE_STATE.FrothingMilk, PT := T#2S);
 
 CASE eState OF
+	// Ready 
     E_MACHINE_STATE.Ready:
         IF bStart THEN
+			// Prüfen gueltige Getraenkeauswahl 
             IF (eSelectedDrink = E_DRINK.Cappuccino) AND NOT SupportsMilk() THEN
                 nErrorId := 1; // Milchgetraenk nicht verfuegbar
             ELSE
                 nErrorId := 0;
-                // Die Auswahl gilt fuer den gesamten Bezug.
+                // Die Auswahl gilt für den gesamten Bezug.
                 eActiveDrink := eSelectedDrink;
+				
+				// tBrewTime Espresso & Cappuccino 3s
                 tBrewTime := T#3S;
+				// tBrewTime Coffee 5s
                 IF eActiveDrink = E_DRINK.Coffee THEN
                     tBrewTime := T#5S;
                 END_IF
@@ -49,9 +63,12 @@ CASE eState OF
 
     E_MACHINE_STATE.Brewing:
         IF fbBrewing.Q THEN
+			// Cappuccino ->  FrothingMilk
             IF eActiveDrink = E_DRINK.Cappuccino THEN
                 eState := E_MACHINE_STATE.FrothingMilk;
-            ELSE
+				
+            // Espresso & Coffee -> Ready
+			ELSE
                 eState := E_MACHINE_STATE.Ready;
             END_IF
         END_IF
@@ -66,21 +83,18 @@ END_CASE
 bStart := FALSE;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="SupportsMilk" Id="{fb2dd725-5e06-40cc-9233-291e1b667d7c}">
-      <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
+    <Method Name="FB_exit" Id="{c714000f-a474-4f4c-8e12-5d3b39caa02a}">
+      <Declaration><![CDATA[METHOD FB_exit : BOOL
+VAR_INPUT
+    bInCopyCode : BOOL;
+END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[SupportsMilk := FALSE;]]></ST>
+        <ST><![CDATA[IF NOT bInCopyCode THEN
+    GVL.fbMaster.RemoveInterfacePointer(nRegisterPos := nRegisterPos);
+END_IF
+FB_exit := TRUE;]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Error" Id="{07072903-b04f-434b-b7c0-ec51876837e8}">
-      <Declaration><![CDATA[PROPERTY Error : UDINT]]></Declaration>
-      <Get Name="Get" Id="{5646f20c-4f7f-467e-9ffa-917c87c3eccd}">
-        <Declaration/>
-        <Implementation>
-          <ST><![CDATA[Error := nErrorId;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="FB_init" Id="{2be1e5cc-3cb2-43b3-918f-41e5d9c31ec7}">
       <Declaration><![CDATA[METHOD FB_init : BOOL
 VAR_INPUT
@@ -95,16 +109,10 @@ END_IF
 FB_init := TRUE;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="FB_exit" Id="{c714000f-a474-4f4c-8e12-5d3b39caa02a}">
-      <Declaration><![CDATA[METHOD FB_exit : BOOL
-VAR_INPUT
-    bInCopyCode : BOOL;
-END_VAR]]></Declaration>
+    <Method Name="SupportsMilk" Id="{fb2dd725-5e06-40cc-9233-291e1b667d7c}">
+      <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF NOT bInCopyCode THEN
-    GVL.fbMaster.RemoveInterfacePointer(nRegisterPos := nRegisterPos);
-END_IF
-FB_exit := TRUE;]]></ST>
+        <ST><![CDATA[SupportsMilk := FALSE;]]></ST>
       </Implementation>
     </Method>
   </POU>
