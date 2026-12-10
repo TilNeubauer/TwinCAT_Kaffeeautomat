@@ -11,6 +11,7 @@ VAR
     nMilkMl     : UINT := MILK_CAPACITY_ML;
     bMilkLow    : BOOL;
     bRefillMilk : BOOL;
+    fbMilkLow   : R_TRIG;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -49,6 +50,17 @@ bMilkLow := nMilkMl < MILK_PER_CUP_ML;]]></ST>
       <Declaration><![CDATA[METHOD PROTECTED SupportsMilk : BOOL]]></Declaration>
       <Implementation>
         <ST><![CDATA[SupportsMilk := TRUE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="LogService" Id="{e58c464e-0d7d-49d6-99dc-94f68d6212af}">
+      <Declaration><![CDATA[METHOD PROTECTED LogService]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.LogService();
+
+fbMilkLow(CLK := bMilkLow);
+IF fbMilkLow.Q THEN
+    LogEvent(TC_EVENTS.CoffeeEvents.MilkLow, 0);
+END_IF]]></ST>
       </Implementation>
     </Method>
   </POU>

@@ -12,7 +12,7 @@ VAR CONSTANT
     CLEAN_INTERVAL   : UDINT := 10;
 END_VAR
 VAR
-    eSelectedDrink : E_DRINK := E_DRINK.Espresso;
+    eSelectedDrink : E_DRINK := E_Drink.Espresso;
     bStart         : BOOL;
     eState         : E_MACHINE_STATE := E_MACHINE_STATE.Ready;
     eActiveDrink   : E_DRINK;
@@ -23,8 +23,8 @@ VAR
     nErrorId       : UDINT;
     nRegisterPos   : INT;
 
-    nBeansG        : UINT; //:= BEAN_CAPACITY_G;
-    nWaterMl       : UINT; //:= WATER_CAPACITY_ML;
+    nBeansG        : UINT;
+    nWaterMl       : UINT;
     nDoseWaterMl   : UINT;
     bBeansLow      : BOOL;
     bWaterLow      : BOOL;
@@ -36,6 +36,12 @@ VAR
     nEspressoCount   : UDINT;
     nCoffeeCount     : UDINT;
     nCappuccinoCount : UDINT;
+
+    fbMessage      : Tc3_EventLogger.FB_TcMessage;
+    hrLogError     : HRESULT;
+    fbBeansLow     : R_TRIG;
+    fbWaterLow     : R_TRIG;
+    fbCleaningDue  : R_TRIG;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -95,6 +101,8 @@ CASE eState OF
                     tBrewTime := T#5S;
                 END_IF
                 eState := E_MACHINE_STATE.Grinding;
+            ELSE
+                LogStartError();
             END_IF
         END_IF
 
@@ -124,6 +132,7 @@ bBeansLow := nBeansG < BEANS_PER_CUP_G;
 // Bei niedrigem Wasserstand kann ein kurzer Bezug noch moeglich sein.
 bWaterLow := nWaterMl < COFFEE_WATER_ML;
 bCleaningDue := nSinceCleaning >= CLEAN_INTERVAL;
+LogService();
 
 // Startanforderungen waehrend eines Bezugs werden verworfen.
 bStart := FALSE;]]></ST>
@@ -164,9 +173,15 @@ nWaterMl := nWaterMl - nDoseWaterMl;
 nSinceCleaning := nSinceCleaning + 1;
 
 CASE eActiveDrink OF
-    E_DRINK.Espresso:   nEspressoCount := nEspressoCount + 1;
-    E_DRINK.Coffee:     nCoffeeCount := nCoffeeCount + 1;
-    E_DRINK.Cappuccino: nCappuccinoCount := nCappuccinoCount + 1;
+    E_DRINK.Espresso:
+        nEspressoCount := nEspressoCount + 1;
+        LogEvent(TC_EVENTS.CoffeeEvents.EspressoReady, nEspressoCount);
+    E_DRINK.Coffee:
+        nCoffeeCount := nCoffeeCount + 1;
+        LogEvent(TC_EVENTS.CoffeeEvents.CoffeeReady, nCoffeeCount);
+    E_DRINK.Cappuccino:
+        nCappuccinoCount := nCappuccinoCount + 1;
+        LogEvent(TC_EVENTS.CoffeeEvents.CappuccinoReady, nCappuccinoCount);
 END_CASE
 
 eState := E_MACHINE_STATE.Ready;]]></ST>
@@ -192,6 +207,65 @@ METHOD InitSupplies
       <Implementation>
         <ST><![CDATA[nBeansG := GetBeanCapacity();
 nWaterMl := GetWaterCapacity();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="LogEvent" Id="{2613ae33-6052-44a6-a977-33df72bb18aa}">
+      <Declaration><![CDATA[METHOD PROTECTED LogEvent
+VAR_INPUT
+    stEvent : TcEventEntry;
+    nCount  : UDINT := 0;
+END_VAR
+VAR
+    hr : HRESULT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Ohne eigene Quelle verwendet TwinCAT den eindeutigen Instanzpfad.
+hr := fbMessage.CreateEx(stEvent, 0);
+IF hr >= 0 THEN
+    fbMessage.ipArguments.Clear();
+    IF nCount > 0 THEN
+        fbMessage.ipArguments.AddUDInt(nCount);
+    END_IF
+    hr := fbMessage.Send(0); // Aktuelle Zeit des EventLoggers
+    fbMessage.Release();
+END_IF
+
+// Letzten Loggerfehler auch nach weiteren Meldungen sichtbar lassen.
+IF hr < 0 THEN
+    hrLogError := hr;
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="LogService" Id="{d6ef8c7f-f984-4762-9703-0b6f78e8a5eb}">
+      <Declaration><![CDATA[METHOD PROTECTED LogService]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// fb... vom Typ R_TRIG damit Event nur einemal getrigert wird
+
+fbBeansLow(CLK := bBeansLow);
+IF fbBeansLow.Q THEN
+    LogEvent(TC_EVENTS.CoffeeEvents.BeansLow, 0);
+END_IF
+
+fbWaterLow(CLK := bWaterLow);
+IF fbWaterLow.Q THEN
+    LogEvent(TC_EVENTS.CoffeeEvents.WaterLow, 0);
+END_IF
+
+fbCleaningDue(CLK := bCleaningDue);
+IF fbCleaningDue.Q THEN
+    LogEvent(TC_EVENTS.CoffeeEvents.CleaningDue, 0);
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="LogStartError" Id="{d0fea629-ac34-4451-9f54-97948187b85b}">
+      <Declaration><![CDATA[METHOD PRIVATE LogStartError]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE nErrorId OF
+    1: LogEvent(TC_EVENTS.CoffeeEvents.UnsupportedDrink, 0);
+    2: LogEvent(TC_EVENTS.CoffeeEvents.MissingBeans, 0);
+    3: LogEvent(TC_EVENTS.CoffeeEvents.MissingWater, 0);
+    4: LogEvent(TC_EVENTS.CoffeeEvents.MissingMilk, 0);
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Service" Id="{0597f61e-ac40-44ed-b41a-2ab6763659bf}">
